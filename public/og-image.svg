@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <path d="M40 40h1120v550H40z" fill="none" stroke="#353535"/>
+  <path d="M905 77 747 290 770 490 923 554 1080 460 1096 250Z" fill="#4f252b" stroke="#ff4655" stroke-width="3"/>
+  <path d="M905 77 923 554M747 290l176 264 173-304M747 290l349-40" fill="none" stroke="#ff4655" stroke-width="3"/>
+  <text x="88" y="160" fill="#a0a0a0" font-family="Arial,sans-serif" font-size="22" letter-spacing="5">FOUNDER / REVOLTZ</text>
+  <text x="85" y="340" fill="#ececec" font-family="Impact,Arial Black,sans-serif" font-weight="900" font-size="128">LAKSHYA</text>
+  <text x="85" y="470" fill="#ececec" font-family="Impact,Arial Black,sans-serif" font-weight="900" font-size="128">GUPTA.</text>
+  <text x="89" y="550" fill="#bdbdbd" font-family="Arial,sans-serif" font-size="25">Building useful products for businesses.</text>
+</svg>

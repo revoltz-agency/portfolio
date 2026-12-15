@@ -1,72 +1,49 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import SplitType from 'split-type';
-import Lenis from 'lenis';
-import { animate, stagger } from 'motion';
 import { profile, projects } from './content.js';
-import HeroMonolith from './components/HeroMonolith.jsx';
+import DeskScene from './components/DeskScene.jsx';
 
-const reveal = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } };
 const external = { target: '_blank', rel: 'noopener noreferrer' };
+const arrow = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
+const githubIcon = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.2a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.2s-1.1-.3-3.4 1.3a12 12 0 0 0-6.2 0C6.4 2.7 5.3 3 5.3 3a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.5c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21" /></svg>;
 
-function useSmoothScroll() {
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const lenis = new Lenis({ autoRaf: true, duration: 1.05, smoothWheel: true });
-    return () => lenis.destroy();
-  }, []);
-}
-
-function WordHeadline() {
-  const title = useRef(null);
-  useEffect(() => {
-    if (!title.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const split = new SplitType(title.current, { types: 'words' });
-    const words = split.words;
-    // Keep the heading readable before JS runs; only the split words animate.
-    const controls = animate(words, { opacity: [0, 1], y: [24, 0] }, { duration: .55, delay: stagger(.11), ease: 'easeOut' });
-    return () => { controls.stop(); split.revert(); };
-  }, []);
-  return <h1 ref={title}>LAKSHYA<br /><span>GUPTA.</span></h1>;
-}
-
-function SocialLinks({ className = '' }) {
-  return <div className={`socials ${className}`} aria-label="Social profiles">{profile.socials.map(({ label, url }) => url ? <a key={label} href={url} {...external} aria-label={`${label}, opens in a new tab`}>{label}<span aria-hidden="true">↗</span></a> : <span key={label} className="placeholder-link" title={`Add your ${label} URL in src/content.js`}>{label} <small>[ADD LINK]</small></span>)}</div>;
-}
-
-function Section({ id, number, label, children, className = '' }) {
-  const reduced = useReducedMotion();
-  return <motion.section id={id} className={`section ${className}`} initial={reduced ? false : 'hidden'} whileInView="show" viewport={{ once: true, amount: .15 }} transition={{ duration: .42, ease: 'easeOut' }} variants={reveal}><div className="section-label"><span>{number} / {label}</span><span className="section-line" /></div>{children}</motion.section>;
+function Socials() {
+  const links = profile.socials.filter(item => item.url);
+  if (!links.length) return null;
+  return <div className="socials" aria-label="Social links">{links.map(item => <a key={item.label} href={item.url} {...external} aria-label={`${item.label}, opens in a new tab`}>{item.label === 'GitHub' ? githubIcon : item.label}<span>{item.label}</span></a>)}</div>;
 }
 
 function ProjectCard({ project }) {
-  const reduced = useReducedMotion();
-  return <motion.article className="project-card" whileHover={reduced ? undefined : { y: -5 }} whileTap={reduced ? undefined : { scale: .995 }} transition={{ type: 'spring', stiffness: 380, damping: 30 }}>
-    <div className="project-media">{project.image ? <img src={project.image} alt={`${project.name} product screenshot`} loading="lazy" decoding="async" /> : <div className="image-placeholder" aria-label={`Screenshot placeholder for ${project.name}`}><span>IMAGE SLOT / {project.number}</span><strong>{project.name}</strong><span>[ADD OWN SCREENSHOT]</span></div>}</div>
-    <div className="project-copy"><div className="project-meta"><span>{project.number} // {project.type}</span><span className="project-arrow" aria-hidden="true">↗</span></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-bottom"><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a href={project.url} {...external} aria-label={`Visit ${project.name}, opens in a new tab`}>VISIT PROJECT <span aria-hidden="true">↗</span></a></div></div>
-  </motion.article>;
+  return <article className="project-card">
+    {project.image && <img className="project-image" src={project.image} alt={`${project.name} screenshot`} loading="lazy" decoding="async" />}
+    <div className="card-top"><span className="card-kind">{project.type}</span><span className="card-number">{project.number}</span></div>
+    <h3>{project.name}</h3><p>{project.description}</p>
+    <a className="text-link" href={project.url} {...external} aria-label={`Explore ${project.name}, opens in a new tab`}>Explore project {arrow}</a>
+  </article>;
 }
 
 function Contact() {
   const [copied, setCopied] = useState(false);
   const timer = useRef();
   useEffect(() => () => clearTimeout(timer.current), []);
-  const copy = async () => {
-    if (!profile.email) return;
-    try { await navigator.clipboard.writeText(profile.email); setCopied(true); clearTimeout(timer.current); timer.current = setTimeout(() => setCopied(false), 2200); }
+  async function copy() {
+    try { await navigator.clipboard.writeText(profile.email); setCopied(true); clearTimeout(timer.current); timer.current = setTimeout(() => setCopied(false), 1800); }
     catch { window.location.href = `mailto:${profile.email}`; }
-  };
-  return <Section id="contact" number="05" label="CONTACT" className="contact"><div className="contact-grid"><div><p className="mini-label">// OPEN CHANNEL</p><h2>HAVE A<br /><span>MISSION?</span></h2></div><div className="contact-right"><p>Have a project, an idea, or a problem worth solving? I’d like to hear about it.</p><button className="email-button" type="button" onClick={copy} disabled={!profile.email} aria-label={profile.email ? `Copy ${profile.email}` : 'Add your email in src/content.js to enable copy'}>{profile.email ? (copied ? 'EMAIL COPIED' : 'COPY EMAIL') : '[ADD YOUR EMAIL]'} <span aria-hidden="true">↗</span></button><SocialLinks /></div></div><footer><span>© {new Date().getFullYear()} LAKSHYA GUPTA</span><span>BUILT WITH INTENT // INDIA</span><a href="#top">BACK TO TOP ↑</a></footer></Section>;
+  }
+  return <section className="contact" id="contact"><div className="section-heading"><h2>Say hello</h2><span>04 / CONTACT</span></div><p>Have something in mind? I’d love to hear about it.</p><div className="contact-actions"><button type="button" onClick={copy} aria-label={`Copy ${profile.email}`}>{copied ? 'Copied!' : profile.email}<span aria-hidden="true">{copied ? '✓' : 'Copy'}</span></button><Socials /></div></section>;
 }
 
 export default function App() {
-  useSmoothScroll();
-  const reduced = useReducedMotion();
-  return <><a className="skip-link" href="#main">Skip to content</a><header className="site-header" id="top"><a className="brand" href="#top" aria-label="Lakshya Gupta, home"><span className="brand-glyph">LG</span><span>LAKSHYA<span className="accent">.</span></span></a><nav aria-label="Main navigation"><a href="#about">ABOUT</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a></nav><span className="header-index">PORTFOLIO / 2026</span></header>
-    <main id="main"><section className="hero" aria-labelledby="hero-title"><div className="hero-grid" aria-hidden="true"/><div className="hero-copy"><motion.p className="mini-label" initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }}>// AGENT PROFILE — FOUNDER / 001</motion.p><div id="hero-title"><WordHeadline /></div><motion.p className="tagline" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .35, duration: .35 }}>{profile.tagline}</motion.p><motion.div className="hero-details" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .55, duration: .3 }}><span><b>BASED IN</b>{profile.location}</span><span><b>ROLE</b>Founder, Revoltz</span></motion.div><motion.div className="hero-actions" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .65, duration: .3 }}><a className="primary-link" href="#projects">EXPLORE WORK <span aria-hidden="true">↗</span></a><SocialLinks /></motion.div></div><div className="hero-art"><div className="art-label top-left">FIG 01 / ORIGINAL FORM</div><div className="art-label top-right">ROTATION: ACTIVE</div><HeroMonolith /><div className="art-crosshair" aria-hidden="true">+</div><div className="art-label bottom-left">REVOLTZ // INDIA</div><div className="art-label bottom-right">SCROLL TO DISCOVER ↓</div></div></section>
-      <Section id="about" number="02" label="ABOUT"><div className="about-grid"><h2>BUILT FROM<br /><span>CURIOSITY.</span></h2><div className="about-copy"><p>{profile.bio}</p><p>I’m most interested in work that leaves the screen and changes how someone runs their day.</p><a href="https://revoltz.cc/" {...external} className="underlined-link">MORE ABOUT REVOLTZ ↗</a></div></div></Section>
-      <Section id="projects" number="03" label="SELECTED PROJECTS" className="projects"><div className="projects-heading"><h2>WORK IN<br /><span>THE FIELD.</span></h2><p>Four builds. Different problems. The same focus on making something genuinely useful.</p></div><div className="project-grid">{projects.map(project => <ProjectCard key={project.number} project={project} />)}</div></Section>
-      <Section id="currently" number="04" label="LIVE STATUS" className="currently"><span className="status-dot" aria-hidden="true"/><span className="status-title">CURRENTLY / ACTIVE</span><p>{profile.currently}</p><span className="status-end">● SYSTEM ONLINE</span></Section>
-      <Contact /></main></>;
+  return <><a className="skip-link" href="#main">Skip to content</a><main id="main" className="page">
+    <div className="banner"><DeskScene /></div>
+    <header className="identity">
+      {profile.avatar && <img className="avatar" src={profile.avatar} alt="Lakshya Gupta" />}
+      <div className="identity-top"><div><h1>{profile.name}</h1><p className="location"><span aria-hidden="true">⌁</span> {profile.location}</p></div><Socials /></div>
+      <p className="tagline">{profile.tagline}</p>
+    </header>
+    <section className="work" id="work"><div className="section-heading"><h2>Work</h2><span>01 / SELECTED</span></div><div className="project-list">{projects.map(project => <ProjectCard key={project.number} project={project} />)}</div></section>
+    <section className="featured" aria-labelledby="featured-title"><div className="section-heading"><h2 id="featured-title">Featured project</h2><span>02 / DEEPER LOOK</span></div><div className="feature-card"><div className="feature-top"><span>REELKEEP</span><span>ARCHIVE / 001</span></div><h3>Good work deserves<br />to stay found.</h3><p>Studios can lose client files when a video archive expires. ReelKeep tracks each archive’s end date and warns the team before deletion, giving them time to keep what matters.</p><a className="text-link" href={projects[3].url} {...external}>Explore ReelKeep {arrow}</a></div></section>
+    <div className="scenic" aria-label="Night skyline"><DeskScene compact /><p>Shipping small products, every day.</p></div>
+    <Contact />
+    <footer><span>© {new Date().getFullYear()} Lakshya Gupta</span><a href="#main">Back to top ↑</a></footer>
+  </main></>;
 }
-
