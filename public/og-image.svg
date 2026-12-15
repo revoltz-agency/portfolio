@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" shape-rendering="crispEdges">
   <rect width="1200" height="630" fill="#0a0a0a"/>
-  <path d="M40 40h1120v550H40z" fill="none" stroke="#353535"/>
-  <path d="M905 77 747 290 770 490 923 554 1080 460 1096 250Z" fill="#4f252b" stroke="#ff4655" stroke-width="3"/>
-  <path d="M905 77 923 554M747 290l176 264 173-304M747 290l349-40" fill="none" stroke="#ff4655" stroke-width="3"/>
-  <text x="88" y="160" fill="#a0a0a0" font-family="Arial,sans-serif" font-size="22" letter-spacing="5">FOUNDER / REVOLTZ</text>
-  <text x="85" y="340" fill="#ececec" font-family="Impact,Arial Black,sans-serif" font-weight="900" font-size="128">LAKSHYA</text>
-  <text x="85" y="470" fill="#ececec" font-family="Impact,Arial Black,sans-serif" font-weight="900" font-size="128">GUPTA.</text>
-  <text x="89" y="550" fill="#bdbdbd" font-family="Arial,sans-serif" font-size="25">Building useful products for businesses.</text>
+  <rect x="48" y="48" width="1104" height="295" rx="16" fill="#141820" stroke="#3b3c40" stroke-width="2"/>
+  <path fill="#242b35" d="M48 285h90v58H48zm88-35h92v93h-92zm90 18h120v75H226zm117-42h110v117H343zm108 38h95v79h-95zm93-44h130v123H544zm128 55h100v68H672zm98-37h120v105H770zm118 30h110v75H888zm108-45h156v120H996z"/>
+  <path fill="#b5a071" d="M155 278h7v9h-7zm222-28h7v9h-7zm218 43h7v9h-7zm275-43h7v9h-7zm158 17h7v9h-7z"/>
+  <path fill="#d7cba9" d="M112 100h4v4h-4zm205 55h4v4h-4zm358-48h4v4h-4zm320 42h4v4h-4z"/>
+  <rect x="48" y="343" width="1104" height="13" fill="#4b4140"/>
+  <rect x="740" y="184" width="220" height="138" fill="#d3a678"/><rect x="747" y="191" width="206" height="124" fill="#172b30"/>
+  <path fill="#82bba6" d="M766 216h50v5h-50z"/><path fill="#546b67" d="M766 237h121v5H766zm0 20h155v5H766z"/>
+  <text x="70" y="458" fill="#e8e8e8" font-family="Arial,sans-serif" font-weight="700" font-size="64">Lakshya Gupta</text>
+  <text x="73" y="520" fill="#bdbdbd" font-family="Arial,sans-serif" font-size="30">Founder of Revoltz. Building AI products from India.</text>
 </svg>
