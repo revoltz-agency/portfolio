@@ -43,7 +43,7 @@ export default function SaveTheReels({ soundOn, autoStart = false }) {
       box(0, 0, W, H, '#141820');
       for (let x = 24; x < W; x += 48) for (let y = 20; y < LINE; y += 48) box(x, y, 1, 1, '#313842');
       box(0, LINE, W, 2, '#ad655f'); box(0, LINE + 2, W, H - LINE, '#261c22');
-      ctx.fillStyle = '#cb8580'; ctx.font = '10px monospace'; ctx.fillText('DELETION', W - 74, H - 8);
+      ctx.fillStyle = '#cb8580'; ctx.font = '18px monospace'; ctx.fillText('DELETION', W - 114, H - 7);
       // One original ReelKeep bot: little monitor face and softly lit ears.
       const bx = Math.round(state.x);
       box(bx - 23, 246, 46, 27, '#866e62'); box(bx - 20, 249, 40, 20, '#c2a68a');
@@ -57,7 +57,7 @@ export default function SaveTheReels({ soundOn, autoStart = false }) {
       }
       for (const effect of state.effects) {
         ctx.globalAlpha = clamp(effect.life / .55, 0, 1);
-        ctx.fillStyle = '#d6c8a4'; ctx.font = 'bold 15px monospace'; ctx.fillText('+1', effect.x, effect.y - (1 - effect.life / .55) * 20);
+        ctx.fillStyle = '#d6c8a4'; ctx.font = 'bold 18px monospace'; ctx.fillText('+1', effect.x, effect.y - (1 - effect.life / .55) * 20);
         ctx.globalAlpha = 1;
       }
       if (state.flash > 0) { ctx.globalAlpha = state.flash * .12; box(0, 0, W, LINE, '#d5bb91'); ctx.globalAlpha = 1; }
