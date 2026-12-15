@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { profile, projects } from './content.js';
 import DeskScene from './components/DeskScene.jsx';
-const speakerIcon = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9l4 6m0-6-4 6" /></svg>;
+const speakerIcon = <svg viewBox="0 0 24 24" shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 9h5V7h3V5h3v14h-3v-2H8v-2H3zM17 8h2v2h-2zm2 2h2v4h-2zm-2 4h2v2h-2z" /></svg>;
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
-const arrow = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
-const githubIcon = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.2a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.2s-1.1-.3-3.4 1.3a12 12 0 0 0-6.2 0C6.4 2.7 5.3 3 5.3 3a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.5c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21" /></svg>;
+const arrow = <svg viewBox="0 0 24 24" shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 11h13V6h3v3h2v6h-2v3h-3v-5H3z" /></svg>;
+const githubIcon = <svg viewBox="0 0 24 24" shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3h3v2h6V3h3v3h2v3h2v7h-2v3h-3v2h-3v-5h2v-2h2v-4h-2V8H8v2H6v4h2v2h2v5H7v-2H4v-3H2V9h2V6h2zM10 17h4v4h-4z" /></svg>;
 
 function SoundToggle({ soundOn, toggleSound, placement }) {
   return <button className={`sound-toggle ${placement === 'game' ? 'game-sound-toggle' : ''}`} type="button" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? 'Mute game sound' : 'Enable game sound'}>{speakerIcon}<span>{soundOn ? 'Sound on' : 'Sound off'}</span></button>;

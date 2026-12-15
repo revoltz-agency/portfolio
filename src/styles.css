@@ -43,3 +43,39 @@ footer{border-top:1px solid #2a2a2a;padding:24px 4px 40px;display:flex;justify-c
   .game-preview{width:min(70%,240px)}
 }
 @media(max-width:370px){.game-sound-toggle span{display:none}.game-sound-toggle{width:40px;padding:0}}
+
+/* One quiet block texture and one stepped edge language. */
+:root{--block-edge:#485047;--block-face:#151a17;--block-light:#d4b98a}
+body{background-color:#0a0a0a;background-image:linear-gradient(90deg,#ffffff03 1px,transparent 1px),linear-gradient(#ffffff03 1px,transparent 1px);background-size:32px 32px}
+.banner,.project-card,.feature-card,.scenic,.game-poster,.game-shell,.socials a,.sound-toggle,.contact button,.game-overlay button{
+  border-radius:0;
+  clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px));
+  border-color:var(--block-edge);
+}
+.banner,.scenic{background:#10141a}
+.project-card,.feature-card,.sound-toggle{background:var(--block-face)}
+.project-card:hover,.project-card:focus-within,.sound-toggle:hover,.socials a:hover,.game-poster:hover{border-color:#a39370}
+.identity h1,.section-heading h2,.project-card h3,.feature-card h3,.game-poster strong,.game-overlay h3{font-family:'Pixelify Sans',sans-serif;letter-spacing:0;font-weight:700}
+.identity h1{font-size:31px}.section-heading h2{font-size:29px}.project-card h3{font-size:36px}.feature-card h3{font-size:33px}
+.section-heading span,.card-top,.feature-top,.game-hud,.game-controls,.game-poster>span:last-child,.sound-toggle,.contact button span,footer{font-family:'Pixelify Sans',sans-serif;letter-spacing:.02em}
+.game-hud,.game-controls{font-size:12px}
+.section-heading span,.card-top,.feature-top{font-size:12px}
+.project-card{box-shadow:inset 0 -3px #0d120f}
+.feature-card{box-shadow:inset 0 -3px #0d120f;background:#171a15}
+.feature-card:after{right:20px;top:28px;width:105px;height:105px;transform:none;border-color:#3d493c;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.socials a,.sound-toggle{box-shadow:inset 0 -3px #0c100d;transition:transform .18s,border-color .18s,color .18s}
+.socials a:hover,.sound-toggle:hover{transform:translateY(-1px)}
+.contact button,.game-overlay button{background:#c6aa79;color:#1a1d18;border-color:#dec394;box-shadow:inset 0 -3px #8d7654}
+.contact button:hover,.game-overlay button:hover{background:#dbc092;transform:translateY(-1px)}
+.game-shell,.game-poster{border:2px solid var(--block-edge);box-shadow:inset 0 0 0 3px #0c100e;background:#151a17}
+.game-poster{background-image:none}
+.game-preview{border-radius:0;border-color:#677264}
+.game-hud{background:#242e26;border-bottom:3px solid #435044}
+.game-stage{border-radius:0;clip-path:none}
+.game-controls{border-top:2px solid #3b473c;background:#1b231e}
+.game-overlay{background:#131c17e8}
+.text-link:hover,.text-link:focus-visible{color:var(--block-light)}
+.scenic:after{background:#070a0799}
+footer{border-color:#343e35;font-size:12px}
+svg{stroke-linecap:square;stroke-linejoin:miter}
+@media(max-width:640px){.identity h1{font-size:27px}.section-heading h2{font-size:29px}.project-card h3{font-size:34px}.feature-card h3{font-size:29px}.game-hud,.game-controls{font-size:12px}}

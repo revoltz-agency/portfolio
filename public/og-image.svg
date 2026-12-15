@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" shape-rendering="crispEdges">
   <rect width="1200" height="630" fill="#0a0a0a"/>
-  <rect x="48" y="48" width="1104" height="295" rx="16" fill="#141820" stroke="#3b3c40" stroke-width="2"/>
-  <path fill="#242b35" d="M48 285h90v58H48zm88-35h92v93h-92zm90 18h120v75H226zm117-42h110v117H343zm108 38h95v79h-95zm93-44h130v123H544zm128 55h100v68H672zm98-37h120v105H770zm118 30h110v75H888zm108-45h156v120H996z"/>
-  <path fill="#b5a071" d="M155 278h7v9h-7zm222-28h7v9h-7zm218 43h7v9h-7zm275-43h7v9h-7zm158 17h7v9h-7z"/>
-  <path fill="#d7cba9" d="M112 100h4v4h-4zm205 55h4v4h-4zm358-48h4v4h-4zm320 42h4v4h-4z"/>
-  <rect x="48" y="343" width="1104" height="13" fill="#4b4140"/>
-  <rect x="740" y="184" width="220" height="138" fill="#d3a678"/><rect x="747" y="191" width="206" height="124" fill="#172b30"/>
-  <path fill="#82bba6" d="M766 216h50v5h-50z"/><path fill="#546b67" d="M766 237h121v5H766zm0 20h155v5H766z"/>
-  <text x="70" y="458" fill="#e8e8e8" font-family="Arial,sans-serif" font-weight="700" font-size="64">Lakshya Gupta</text>
-  <text x="73" y="520" fill="#bdbdbd" font-family="Arial,sans-serif" font-size="30">Founder of Revoltz. Building AI products from India.</text>
+  <rect x="48" y="45" width="1104" height="300" fill="#10141a" stroke="#485047" stroke-width="3"/>
+  <path fill="#c7bba0" d="M110 99h7v7h-7zm180 60h7v7h-7zm290-68h7v7h-7zm410 45h7v7h-7z"/>
+  <path fill="#242c2a" d="M48 270h180v75H48zm150-34h160v109H198zm140 43h180v66H338zm160-63h170v129H498zm150 42h175v87H648zm145-35h170v122H793zm155 50h204v72H948z"/>
+  <rect x="48" y="300" width="1104" height="45" fill="#313a34"/>
+  <rect x="380" y="198" width="285" height="103" fill="#665344"/>
+  <rect x="360" y="183" width="325" height="16" fill="#353331"/>
+  <rect x="385" y="164" width="270" height="19" fill="#45413b"/>
+  <path fill="#d4b98a" d="M425 222h54v48h-54zm133 0h54v48h-54z"/>
+  <path fill="#3d3631" d="M496 239h45v62h-45z"/>
+  <path fill="#354b3e" d="M210 211h82v40h-82zm-20 32h120v35H190zm666-32h82v40h-82zm-20 32h120v35H836z"/>
+  <path fill="#51473b" d="M243 268h18v34h-18zm646 0h18v34h-18z"/>
+  <path fill="#e7b77b" d="M727 250h15v18h-15z"/>
+  <text x="74" y="455" fill="#e8e8e8" font-family="Arial,sans-serif" font-weight="700" font-size="63">Lakshya Gupta</text>
+  <text x="76" y="520" fill="#bdbdbd" font-family="Arial,sans-serif" font-size="30">Founder of Revoltz. Building AI products from India.</text>
 </svg>

@@ -10,10 +10,10 @@ function sound(kind) {
     const notes = kind === 'catch' ? [[660, 0, .08], [880, .07, .09]] : kind === 'lost' ? [[140, 0, .14]] : kind === 'over' ? [[440, 0, .1], [350, .12, .12], [260, .26, .2]] : [[520, 0, .07]];
     for (const [frequency, offset, duration] of notes) {
       const oscillator = audio.createOscillator(), gain = audio.createGain();
-      oscillator.type = kind === 'lost' ? 'triangle' : 'sine';
+      oscillator.type = kind === 'lost' ? 'triangle' : 'square';
       oscillator.frequency.value = frequency;
       gain.gain.setValueAtTime(.0001, audio.currentTime + offset);
-      gain.gain.exponentialRampToValueAtTime(.035, audio.currentTime + offset + .012);
+      gain.gain.exponentialRampToValueAtTime(.018, audio.currentTime + offset + .012);
       gain.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + offset + duration);
       oscillator.connect(gain).connect(audio.destination);
       oscillator.start(audio.currentTime + offset);
@@ -40,20 +40,20 @@ export default function SaveTheReels({ soundOn, autoStart = false }) {
     const keys = new Set();
     const box = (x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
     function draw(state) {
-      box(0, 0, W, H, '#141820');
-      for (let x = 24; x < W; x += 48) for (let y = 20; y < LINE; y += 48) box(x, y, 1, 1, '#313842');
-      box(0, LINE, W, 2, '#ad655f'); box(0, LINE + 2, W, H - LINE, '#261c22');
-      ctx.fillStyle = '#cb8580'; ctx.font = '18px monospace'; ctx.fillText('DELETION', W - 114, H - 7);
+      box(0, 0, W, H, '#151a19');
+      for (let x = 24; x < W; x += 48) for (let y = 20; y < LINE; y += 48) box(x, y, 2, 2, '#2b342e');
+      box(0, LINE, W, 3, '#b57966'); box(0, LINE + 3, W, H - LINE, '#262620');
+      ctx.fillStyle = '#d2a982'; ctx.font = '18px monospace'; ctx.fillText('DELETION', W - 114, H - 7);
       // One original ReelKeep bot: little monitor face and softly lit ears.
       const bx = Math.round(state.x);
-      box(bx - 23, 246, 46, 27, '#866e62'); box(bx - 20, 249, 40, 20, '#c2a68a');
-      box(bx - 16, 252, 32, 14, '#283b3d'); box(bx - 9, 257, 4, 4, '#9bcbb3'); box(bx + 5, 257, 4, 4, '#9bcbb3');
-      box(bx - 28, 252, 5, 12, '#ad8975'); box(bx + 23, 252, 5, 12, '#ad8975'); box(bx - 14, 273, 8, 3, '#5a4b49'); box(bx + 6, 273, 8, 3, '#5a4b49');
+      box(bx - 24, 246, 48, 27, '#4f5a4d'); box(bx - 20, 249, 40, 20, '#8e9a7b');
+      box(bx - 16, 252, 32, 14, '#26372d'); box(bx - 9, 257, 5, 5, '#d6bc86'); box(bx + 4, 257, 5, 5, '#d6bc86');
+      box(bx - 29, 251, 5, 13, '#687760'); box(bx + 24, 251, 5, 13, '#687760'); box(bx - 15, 273, 9, 3, '#3c463a'); box(bx + 6, 273, 9, 3, '#3c463a');
       for (const item of state.items) {
         const x = Math.round(item.x), y = Math.round(item.y);
-        box(x - 14, y - 12, 28, 24, '#c1ae91'); box(x - 11, y - 9, 22, 18, '#344149');
-        box(x - 9, y - 7, 7, 6, '#a7b4aa'); box(x + 2, y - 7, 7, 6, '#a7b4aa');
-        box(x - 7, y + 3, 14, 3, '#d4b592'); box(x - 12, y - 14, 24, 3, '#8f7566');
+        box(x - 14, y - 12, 28, 24, '#a28f73'); box(x - 11, y - 9, 22, 18, '#38483a');
+        box(x - 9, y - 7, 7, 6, '#b9a379'); box(x + 2, y - 7, 7, 6, '#b9a379');
+        box(x - 7, y + 3, 14, 3, '#d4b592'); box(x - 12, y - 14, 24, 3, '#6c6757');
       }
       for (const effect of state.effects) {
         ctx.globalAlpha = clamp(effect.life / .55, 0, 1);
