@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { profile, projects } from './content.js';
 import DeskScene from './components/DeskScene.jsx';
-const speakerIcon = <svg viewBox="0 0 24 24" shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 9h5V7h3V5h3v14h-3v-2H8v-2H3zM17 8h2v2h-2zm2 2h2v4h-2zm-2 4h2v2h-2z" /></svg>;
+const speakerIcon = <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="M17 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></svg>;
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
-const arrow = <svg viewBox="0 0 24 24" shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 11h13V6h3v3h2v6h-2v3h-3v-5H3z" /></svg>;
-const githubIcon = <svg viewBox="0 0 24 24" shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3h3v2h6V3h3v3h2v3h2v7h-2v3h-3v2h-3v-5h2v-2h2v-4h-2V8H8v2H6v4h2v2h2v5H7v-2H4v-3H2V9h2V6h2zM10 17h4v4h-4z" /></svg>;
+const arrow = <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
+const githubIcon = <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M8 19c-4-1.2-6-4.2-6-8a10 10 0 0 1 10-10 10 10 0 0 1 10 10c0 3.8-2 6.8-6 8v-3.3a2.7 2.7 0 0 0-.8-2.1c2.7-.3 4.6-1.2 4.6-4.3 0-1-.3-1.9-1-2.6.1-.9 0-1.7-.3-2.5-1.2.1-2.1.6-2.8 1.3a10.5 10.5 0 0 0-7.4 0c-.7-.7-1.6-1.2-2.8-1.3-.3.8-.4 1.6-.3 2.5-.7.7-1 1.6-1 2.6 0 3.1 1.9 4 4.6 4.3a2.7 2.7 0 0 0-.8 2.1V19" /><path d="M8 17c-2 .4-2.7-.6-3.5-1.5" /></svg>;
 
 function SoundToggle({ soundOn, toggleSound, placement }) {
   return <button className={`sound-toggle ${placement === 'game' ? 'game-sound-toggle' : ''}`} type="button" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? 'Mute game sound' : 'Enable game sound'}>{speakerIcon}<span>{soundOn ? 'Sound on' : 'Sound off'}</span></button>;

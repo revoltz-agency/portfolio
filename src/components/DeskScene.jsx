@@ -3,53 +3,52 @@ import { useEffect, useRef } from 'react';
 export default function DeskScene({ compact = false }) {
   const canvas = useRef(null);
   useEffect(() => {
-    const element = canvas.current, context = element.getContext('2d', { alpha: false });
+    const element = canvas.current;
+    const context = element.getContext('2d', { alpha: false });
     if (!context) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const width = 415, height = compact ? 68 : 104;
-    element.width = width; element.height = height; context.imageSmoothingEnabled = false;
+    element.width = width; element.height = height;
+    context.imageSmoothingEnabled = false;
     let visible = false, timer, frame = 0;
-    const box = (x, y, w, h, color) => { context.fillStyle = color; context.fillRect(x, y, w, h); };
-    const draw = () => {
+    const rect = (x, y, w, h, color) => { context.fillStyle = color; context.fillRect(x, y, w, h); };
+    const scene = () => {
       const t = reduced ? 0 : frame;
-      box(0, 0, width, height, '#10141a');
-      // Sparse, hand-placed stars. A few dim in and out.
-      for (const [x,y] of [[20,13],[58,22],[105,9],[155,18],[212,11],[261,26],[324,10],[389,18]]) {
-        box(x,y,2,2,(t + x)%9 < 7 ? '#c7bba0' : '#4c5157');
-      }
-      const ground = compact ? 45 : 70;
-      // Stepped terrain and a far ridge, all square-edged.
-      for (const [x,y,w] of [[0,ground-13,46],[44,ground-20,43],[85,ground-14,44],[127,ground-24,58],[184,ground-16,55],[237,ground-27,54],[289,ground-16,54],[341,ground-21,74]]) box(x,y,w,height-y,'#242c2a');
-      box(0,ground,415,height-ground,'#313a34');
-      for (let x=0; x<415; x+=26) { box(x,ground+5,14,3,'#3b453b'); box(x+9,ground+17,7,3,'#28312d'); }
-      // Tiny timber house with a staggered roof and warm window panes.
-      const houseY = compact ? 18 : 37;
-      box(146,houseY+12,103,ground-houseY-2,'#665344');
-      box(139,houseY+9,117,6,'#353331'); box(149,houseY+3,96,6,'#45413b');
-      box(163,houseY+20,20,22,'#b49762'); box(166,houseY+23,14,16,(t%12 < 10)?'#e1b87b':'#a8855f');
-      box(204,houseY+20,20,22,'#b49762'); box(207,houseY+23,14,16,(t%15 < 13)?'#e1b87b':'#9e805b');
-      box(187,houseY+24,13,ground-houseY-24,'#3d3631'); box(194,houseY+32,2,2,'#c7a778');
-      box(148,houseY+14,8,ground-houseY-14,'#59483b'); box(238,houseY+14,8,ground-houseY-14,'#59483b');
-      // Two blocky trees, layered canopies, with plain trunks.
-      for (const [x,scale] of [[64,1],[316,1.15]]) {
-        const y=ground-37*scale;
-        box(x+16,y+21,8,ground-y,'#51473b');
-        box(x+6,y+13,28,12,'#354b3e'); box(x,y+22,40,9,'#30473a');
-        box(x+11,y+4,18,12,'#3d5544'); box(x+16,y,8,5,'#49604b');
-      }
-      // A small torch with a restrained warm halo, flickering in blocks.
-      box(275,ground-12,3,12,'#80694f');
-      box(273,ground-18,7,7,(t%3===0)?'#d7a46c':'#e7b77b');
-      box(270,ground-21,13,3,'#765f48');
-      box(0,ground+1,415,2,'#54604c');
-      frame++;
+      rect(0, 0, width, height, '#141820');
+      // Quiet night sky and distant, uneven skyline.
+      for (const [x,y] of [[25,14],[63,8],[97,24],[145,12],[198,19],[245,9],[296,20],[349,11],[390,25]]) rect(x,y,2,2,'#d7cba9');
+      rect(0, height-52, width, 52, '#1d2025');
+      for (const [x,w,h] of [[0,30,30],[26,36,42],[59,31,35],[87,45,48],[129,27,29],[153,41,39],[191,38,32],[225,44,46],[267,34,30],[298,41,44],[337,31,37],[364,51,49]]) rect(x,height-h-32,w,h,'#242b35');
+      for (const [x,y] of [[36,36],[74,46],[108,29],[167,43],[209,37],[280,48],[317,30],[372,42]]) rect(x,y,3,4,(t%12<8 || x%2===0)?'#b5a071':'#323845');
+      // Window frame, sill, and wall.
+      rect(10,5,395,3,'#3b3c40'); rect(10,5,3,height-30,'#3b3c40'); rect(402,5,3,height-30,'#3b3c40');
+      rect(10,height-29,395,4,'#4b4140'); rect(203,8,3,height-37,'#3b3c40');
+      rect(0,height-25,width,25,'#302727'); rect(0,height-21,width,3,'#4c3932');
+      // Desk surface and monitor with a hand-drawn interface.
+      rect(0,height-18,width,18,'#43302c'); rect(0,height-18,width,3,'#765247');
+      rect(117,height-82,137,58,'#10151b'); rect(120,height-79,131,52,'#d3a678');
+      rect(123,height-76,125,46,'#172b30');
+      rect(130,height-69,31,2,'#82bba6'); rect(130,height-62,70,2,'#546b67'); rect(130,height-55,88,2,'#546b67');
+      rect(130,height-48,53,2,'#9c8b73'); rect(130,height-41,78,2,'#546b67');
+      if (reduced || t%2===0) rect(210,height-42,3,5,'#b2d3b7');
+      rect(178,height-24,16,8,'#5e5651'); rect(163,height-17,46,3,'#75665a');
+      // Cup and steam.
+      rect(285,height-34,24,16,'#b89370'); rect(289,height-30,16,8,'#5c3d31');
+      rect(309,height-30,5,9,'#b89370'); rect(311,height-28,4,5,'#43302c');
+      rect(289+(t%3),height-43,2,5,'#b8ada0'); rect(299-(t%3),height-48,2,6,'#8e8f8b');
+      // Plant, pot and leaves in a small silhouette.
+      rect(55,height-39,25,21,'#8e6250'); rect(59,height-42,17,4,'#ae8065');
+      rect(66,height-62,3,21,'#66806a'); rect(58,height-60,12,5,'#547960');
+      rect(69,height-67,13,6,'#6b8769'); rect(53,height-53,13,5,'#778b6c');
+      rect(27,height-18,362,2,'#765247');
     };
-    const start = () => { if (!visible || document.hidden || reduced || timer) return; timer = setInterval(draw, 600); };
+    const draw = () => { scene(); frame++; };
+    const start = () => { if (!visible || document.hidden || reduced || timer) return; timer = setInterval(draw, 480); };
     const stop = () => { clearInterval(timer); timer = undefined; };
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); else stop(); });
     const visibility = () => { if (document.hidden) stop(); else start(); };
     draw(); observer.observe(element); document.addEventListener('visibilitychange', visibility);
     return () => { stop(); observer.disconnect(); document.removeEventListener('visibilitychange', visibility); };
   }, [compact]);
-  return <canvas ref={canvas} className="desk-canvas" role="img" aria-label={compact ? 'Original pixel-art terrain at night' : 'Original blocky night landscape with a small house, glowing windows, trees, stars and a torch'} />;
+  return <canvas ref={canvas} className="desk-canvas" role="img" aria-label={compact ? 'Pixel art night skyline' : 'Original pixel art of a founder desk at night, with a monitor, city window, chai and plant'} />;
 }
